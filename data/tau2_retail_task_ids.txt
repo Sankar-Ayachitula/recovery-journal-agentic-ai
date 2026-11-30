@@ -1,0 +1,23 @@
+# tau2 retail tasks with >= 1 irreversible write, <= 1: 59 of 114
+# 20 sampled with seed 0. The pilot uses the first 10 (limit_tasks: 10).
+# Frozen before any crash runs; do not edit by hand.
+2
+7
+9
+19
+22
+27
+34
+38
+44
+45
+46
+51
+52
+53
+63
+69
+77
+84
+89
+93

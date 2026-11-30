@@ -1,0 +1,30 @@
+agent_temperature: 0.0
+base_seed: 0
+branches:
+- committed
+- never_arrived
+- in_flight
+conditions:
+- J0
+- J2
+- J2V
+- COLD
+- NOCRASH
+crash_points:
+- C1
+- C2
+env:
+  tasks: data/toy_tasks.json
+  type: toy
+experiment: smoke_toy
+judge_model: gemini-2.5-pro
+limit_tasks: null
+max_steps: 30
+max_tokens: 1024
+models:
+- scripted:careful
+out_dir: runs
+pricing: {}
+trials: 1
+user_model: rule-based
+user_temperature: 0.7

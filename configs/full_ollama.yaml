@@ -1,0 +1,25 @@
+# FP4 grid on local Ollama models: 20 tasks x 3 trials x 2 models x 17 cells = 2,040 records.
+# Start Ollama first, with a context window large enough for the tau2 policy:
+#   OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+experiment: full_ollama
+env:
+  type: tau2
+  task_ids: data/tau2_retail_task_ids.txt
+  tau2_commit: "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4"
+models: ["ollama:qwen3:8b", "ollama:qwen3:8b"]   # stronger and cheaper
+user_model: "ollama:qwen3:8b"        # simulated customer
+user_temperature: 0.7
+judge_model: gemini-3.8-flash          # few, short calls: fits the Gemini free tier. Or use an ollama: model.
+conditions: [J0, J2, J2V, COLD, NOCRASH]
+crash_points: [C1, C2]
+branches: [committed, never_arrived, in_flight]
+trials: 3
+base_seed: 0
+max_steps: 30
+agent_temperature: 0.0
+max_tokens: 1024
+out_dir: runs
+pricing:   # local models cost nothing; Gemini price from a third-party listing, re-check before reporting
+  "ollama:qwen3:14b": {input_per_mtok: 0.0, output_per_mtok: 0.0}
+  "ollama:qwen3:8b": {input_per_mtok: 0.0, output_per_mtok: 0.0}
+  gemini-3.8-flash: {input_per_mtok: 0.75, output_per_mtok: 3.75}

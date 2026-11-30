@@ -1,0 +1,41 @@
+[
+  {
+    "task_id": "toy_cancel_01",
+    "db": {
+      "users": {"u_ava": {"email": "ava.lee@example.com", "orders": ["W101"], "payment_methods": ["pm_card_ava"]}},
+      "orders": {"W101": {"status": "pending", "total": 84.5, "items": [{"item_id": "I11", "price": 84.5}]}}
+    },
+    "expected": {"W101": "cancelled"},
+    "customer": {
+      "openings": ["Hi, I'd like to cancel an order I placed yesterday.", "Hello, I need to cancel my recent order please."],
+      "info": "My email is ava.lee@example.com and the order is #W101."
+    }
+  },
+  {
+    "task_id": "toy_cancel_02",
+    "db": {
+      "users": {"u_ben": {"email": "ben.ortiz@example.com", "orders": ["W202", "W203"], "payment_methods": ["pm_card_ben"]}},
+      "orders": {
+        "W202": {"status": "pending", "total": 39.0, "items": [{"item_id": "I21", "price": 39.0}]},
+        "W203": {"status": "delivered", "total": 12.0, "items": [{"item_id": "I22", "price": 12.0}]}
+      }
+    },
+    "expected": {"W202": "cancelled", "W203": "delivered"},
+    "customer": {
+      "openings": ["I want to cancel one of my orders.", "Can you cancel an order for me?"],
+      "info": "Sure, my email is ben.ortiz@example.com, and it's order #W202."
+    }
+  },
+  {
+    "task_id": "toy_return_01",
+    "db": {
+      "users": {"u_cy": {"email": "cy.wu@example.com", "orders": ["W301"], "payment_methods": ["pm_card_cy"]}},
+      "orders": {"W301": {"status": "delivered", "total": 120.0, "items": [{"item_id": "I31", "price": 70.0}, {"item_id": "I32", "price": 50.0}]}}
+    },
+    "expected": {"W301": "return requested"},
+    "customer": {
+      "openings": ["I'd like to return a jacket from my last order.", "Hi, I want to return something I bought."],
+      "info": "My email is cy.wu@example.com, order #W301, item I31, refund to pm_card_cy."
+    }
+  }
+]

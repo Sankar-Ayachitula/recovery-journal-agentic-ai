@@ -1,0 +1,19 @@
+# Offline smoke run: toy world + scripted agent. No API key, no network.
+# Exercises every condition and branch end to end. NOT study results.
+experiment: smoke_toy
+env:
+  type: toy
+  tasks: data/toy_tasks.json
+models: ["scripted:careful", "scripted:naive"]
+user_model: rule-based
+judge_model: gemini-4-carbon
+conditions: [J0, J2, J2V, COLD, NOCRASH]
+crash_points: [C1, C2]
+branches: [committed, never_arrived, in_flight]
+trials: 1
+base_seed: 0
+max_steps: 30
+agent_temperature: 0.0
+max_tokens: 1024
+out_dir: runs
+pricing: {}

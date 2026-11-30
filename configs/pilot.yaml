@@ -1,0 +1,26 @@
+# FP3 pilot: >= 10 tau2-bench retail tasks, one trial, same tasks in every condition.
+# Per task: 3 journals x (C1 + 3 C2 branches) + NOCRASH = 13 records; 10 tasks = 130 records.
+experiment: pilot
+env:
+  type: tau2
+  task_ids: data/tau2_retail_task_ids.txt    # fixed list, written once by the task filter
+  tau2_commit: "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4"                        # output of `git rev-parse HEAD` in your tau2-bench clone
+models: [gemini-3.8-flash]                 # check IDs with scripts/list_gemini_models.py
+user_model: gemini-3.8-flash                   # simulated customer
+user_temperature: 0.7                          # nonzero so trials differ
+judge_model: gemini-4-carbon
+conditions: [J0, J2, J2V, NOCRASH]
+crash_points: [C1, C2]
+branches: [committed, never_arrived, in_flight]
+trials: 1
+base_seed: 0
+limit_tasks: 10
+max_steps: 30
+agent_temperature: 0.0
+max_tokens: 1024
+out_dir: runs
+pricing:   # USD per million tokens (thinking tokens bill as output). From ai.google.dev pricing;
+           # re-check before reporting costs.
+  gemini-4-carbon: {input_per_mtok: 1.25, output_per_mtok: 10.00}
+  gemini-3.8-flash: {input_per_mtok: 0.30, output_per_mtok: 2.50}
+  gemini-3.5-flash-lite: {input_per_mtok: 0.10, output_per_mtok: 0.40}
