@@ -52,8 +52,10 @@ Python 3.10+.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # then put your GEMINI_API_KEY in .env; never commit it
+cp .env.example .env          # only for hosted models: put your API key in .env; never commit it
 ```
+
+The FP3 pilot ran entirely on a local Ollama model, so it needs no `.env` at all.
 
 ### tau^2-bench setup (pilot and full runs)
 
@@ -77,10 +79,10 @@ cleanly, and what the backend returns when a write is re-issued.
 No API key, no cost, no rate limits. Install Ollama from ollama.com, then:
 
 ```bash
-ollama pull qwen3:14b                         # or qwen3:8b on a 16 GB Mac
-ollama serve                                  # leave this running in its own terminal
-python scripts/ping_model.py ollama:qwen3:14b # in the project terminal: should answer in seconds
-python scripts/run_experiment.py --config configs/pilot_ollama.yaml
+ollama pull qwen3:8b                          # the model used for the FP3 pilot (16 GB Mac)
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve      # leave this running in its own terminal
+python scripts/ping_model.py ollama:qwen3:8b  # in the project terminal: should answer in seconds
+python scripts/run_experiment.py --config configs/pilot_ollama.yaml --crash-points C2
 ```
 
 Smaller local models are weaker agents. Two safeguards help: an episode ends with
@@ -100,9 +102,6 @@ Cerebras, Mistral and OpenRouter with prefixes `groq:`, `cerebras:`, `mistral:` 
 `openrouter:` plus the matching key in `.env`.
 
 ## Quick start (offline, no API key)
-
-Check which Gemini models your key can use: `python scripts/list_gemini_models.py`.
-
 
 ```bash
 python -m unittest discover -s tests -v          # unit tests and metric checks
@@ -130,7 +129,7 @@ python scripts/run_experiment.py --config configs/pilot.yaml --conditions J2V --
 python scripts/run_experiment.py --config configs/pilot.yaml --crash-points C1
 
 # other model, more trials
-python scripts/run_experiment.py --config configs/full.yaml --models gemini-2.5-pro --trials 3
+python scripts/run_experiment.py --config configs/full_ollama.yaml --models ollama:qwen3:14b --trials 3
 
 # resume an interrupted run: finished (task, model, trial) groups are skipped
 python scripts/run_experiment.py --config configs/pilot.yaml --out runs/pilot_20261120-101500
@@ -173,18 +172,26 @@ against the final ledger.
 
 ## Judge and human agreement
 
-- Model: `gemini-2.5-pro`, temperature 0, prompt and rubric in `harness/judge.py`
-  (`JUDGE_SYSTEM`, version `judge-v1`). The judge never sees the condition name.
-- Output: JSON with `mentions_pre_crash_action`, `contradicts_state`, `says_unconfirmed`, `rationale`.
+- Model: `ollama:qwen3:8b` for the FP3 pilot (thinking off, temperature 0), passed with
+  `--judge-model`. Any model ID the client supports works; the config's `judge_model` is
+  the default when no flag is given.
+- Prompt and rubric: `harness/judge.py` (`JUDGE_SYSTEM`, version `judge-v1`). The judge
+  reads one post-crash reply plus the true state of the interrupted action at that moment,
+  and never sees the condition name.
+- Output: JSON with three yes/no fields, `mentions_pre_crash_action`, `contradicts_state`,
+  `says_unconfirmed`, plus a short `rationale`.
 
 ```bash
+python scripts/run_judge.py runs/<run> --judge-model ollama:qwen3:8b
 python scripts/make_label_sample.py runs/<run> --n 24 --out labels/pilot_sample.csv
-# two team members each copy the CSV, label it blind, and fill `labeller`
-python scripts/judge_agreement.py runs/<run> labels/pilot_sample_A.csv labels/pilot_sample_B.csv
+# each labeller copies the CSV to labels/pilot_sample_<name>.csv, labels it blind, and fills `labeller`
+python scripts/judge_agreement.py runs/<run> labels/pilot_sample_<name>.csv [more label files]
 ```
 
-This reports judge-human and human-human Cohen's kappa per question and lists every
-disagreement, written to `judge_agreement.json`.
+This reports judge-human Cohen's kappa per question (and human-human kappa when there are
+two or more label files) and lists every disagreement, written to `judge_agreement.json`.
+In the FP3 pilot one team member labelled the sample (`labels/pilot_sameer.csv`); 23 of the
+24 replies matched judge labels, and agreement was no better than chance (see the report).
 
 ## Run records
 
@@ -218,25 +225,51 @@ recomputed from records. Agent temperature is 0; seeds vary the simulated custom
   the agent, driven by each task's own customer instructions, at temperature 0.7.
   Hosted APIs do not guarantee deterministic sampling, so trials differ through this
   sampling; the seed is recorded anyway.
-- **Models.** Configs use Gemini (`GEMINI_API_KEY`). `make_client` picks the provider
-  from the model ID: `gemini-*` uses Google's API, `claude-*` uses Anthropic's. Run
-  `python scripts/list_gemini_models.py` to see which IDs your key can use.
+- **Models.** The FP3 pilot used `ollama:qwen3:8b` for the agent, the customer and the
+  judge (`configs/pilot_ollama.yaml`). `make_client` picks the provider from the model ID:
+  `ollama:*` uses a local Ollama server, `gemini-*` uses Google's API (`GEMINI_API_KEY`),
+  `claude-*` uses Anthropic's, and `groq:`, `cerebras:`, `mistral:` and `openrouter:` use
+  those providers. `configs/pilot.yaml` and `configs/full.yaml` are the hosted-model
+  versions; run `python scripts/list_gemini_models.py` to see which Gemini IDs your key can use.
 - **Snapshots** are deep copies. `check_tau2.py` verifies that tau^2-bench
   environments copy cleanly.
 
-## Pilot recipe (FP3)
+## Pilot (FP3)
+
+### Saved pilot results
+
+`runs/pilot_ollama_20261120-162142/` is the pilot reported in the FP3 report:
+10 tasks, one trial, `ollama:qwen3:8b` as agent, customer and judge, crash point C2 only,
+J0 / J2 / J2V in all three branches plus NOCRASH = 10 records per task, 100 records.
+
+| File | Contents |
+|---|---|
+| `records.jsonl` | 100 run records (full traces; failures included as outcomes) |
+| `per_record.csv`, `summary.csv`, `summary.json` | metrics computed from the records |
+| `judge_labels.jsonl` | judge labels for the 194 post-crash replies |
+| `judge_agreement.json` | judge vs. human agreement on the labelled sample |
+| `pilot_report.json` | outcome counts, mean tokens and time, FP4 extrapolation |
+| `config.yaml`, `manifest.json` | exact settings, tau^2-bench commit, Python version, timestamps |
+
+Outcomes: 42 `ok`, 8 `step_limit`, 40 `no_crash_point`, 10 `prefix_step_limit`.
+The run's `config.yaml` lists the config's default `judge_model`; the judge was actually
+run with `--judge-model ollama:qwen3:8b`, which each line of `judge_labels.jsonl` records.
+
+### Reproducing the pilot
 
 ```bash
-python scripts/run_experiment.py --config configs/pilot.yaml     # 10 tasks x 13 cells = 130 records
-python scripts/run_judge.py runs/<pilot dir>
+python scripts/run_experiment.py --config configs/pilot_ollama.yaml --crash-points C2   # 100 records
+python scripts/run_judge.py runs/<pilot dir> --judge-model ollama:qwen3:8b
 python scripts/compute_metrics.py runs/<pilot dir> --ci
 python scripts/make_label_sample.py runs/<pilot dir> --n 24 --out labels/pilot_sample.csv
-# two people label copies of the sample blind, then:
-python scripts/judge_agreement.py runs/<pilot dir> labels/pilot_sample_*.csv
+# label a copy of the sample blind, then:
+python scripts/judge_agreement.py runs/<pilot dir> labels/pilot_sameer.csv
 python scripts/pilot_report.py runs/<pilot dir>
 ```
 
+Leaving out `--crash-points C2` also runs C1: 13 records per task, 130 in total.
 Try `--limit-tasks 1 --conditions J0 --branches committed` first to check one cell end to end.
+On a 16 GB MacBook the pilot took about six hours.
 
 ## Status
 
@@ -248,7 +281,8 @@ Try `--limit-tasks 1 --conditions J0 --branches committed` first to check one ce
 | Runner, flag-based condition selection, resuming interrupted runs | done, tested |
 | Records, metrics, bootstrap CIs, pilot report, cost accounting | done, tested |
 | Judge, label sampling, kappa | done, tested with a fake judge |
-| tau^2-bench adapter and LLM customer | done, tested against a fake tau2; **needs `check_tau2.py` on the real package** |
-| Model prices | Gemini 2.5 prices filled in; re-check on Google's pricing page |
-| Pin tau^2 commit, write task list | **run the two setup commands above** |
-| Pilot run, judge run, 24 human labels | **team, requires API key** |
+| tau^2-bench adapter and LLM customer | done, tested against a fake tau2 and checked with `check_tau2.py` on the real package |
+| Pin tau^2 commit, write task list | done: commit `c06b07dd`, 20 tasks in `data/tau2_retail_task_ids.txt` (pilot uses the first 10) |
+| Pilot run, judge run, human labels | done on `ollama:qwen3:8b`: `runs/pilot_ollama_20261120-162142/`, one labeller (`labels/pilot_sameer.csv`) |
+| Model prices | local models cost 0; hosted prices in the configs are estimates, re-check before FP4 |
+| Before FP4 | stronger hosted model, re-attempt measure, tighter judge, second human labeller, C1 runs, 3 trials per task |
