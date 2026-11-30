@@ -1,0 +1,2 @@
+branch,condition,crash_point,model,cost_input_tokens,cost_llm_calls,cost_output_tokens,cost_seconds,cost_tool_calls,cost_usd,duplicate,eos,n,n_failed,n_ok,n_step_limit,omission,task_success
+none,NOCRASH,none,ollama:qwen3:8b,63510.0,8.8,448.8,345.0116,4.4,0.0,0.4,0.4,10,5,5,0,0.6,0.4

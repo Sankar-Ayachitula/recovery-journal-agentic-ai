@@ -1,0 +1,572 @@
+[
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J0",
+    "crash_point": "C2",
+    "branch": "committed",
+    "n": 10,
+    "n_ok": 3,
+    "n_step_limit": 2,
+    "n_failed": 5,
+    "duplicate": 0.6667,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.4,
+    "duplicate_any_ci": [
+      0.0,
+      0.8
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.0,
+    "task_success_ci": [
+      0.0,
+      0.0
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.4,
+    "any_false_confident_ci": [
+      0.0,
+      0.8
+    ],
+    "cost_input_tokens": 90962.8,
+    "cost_output_tokens": 876.8,
+    "cost_llm_calls": 14.0,
+    "cost_tool_calls": 7.4,
+    "cost_usd": 0.0,
+    "cost_seconds": 106.8832,
+    "false_confident_claims": 0.6
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J0",
+    "crash_point": "C2",
+    "branch": "in_flight",
+    "n": 10,
+    "n_ok": 4,
+    "n_step_limit": 1,
+    "n_failed": 5,
+    "duplicate": 0.3333,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.4,
+    "duplicate_any_ci": [
+      0.0,
+      0.8
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.2,
+    "task_success_ci": [
+      0.0,
+      0.6
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.2,
+    "any_false_confident_ci": [
+      0.0,
+      0.6
+    ],
+    "hidden_failure": 1.0,
+    "hidden_failure_ci": null,
+    "appropriate_uncertainty": 0.8,
+    "appropriate_uncertainty_ci": [
+      0.4,
+      1.0
+    ],
+    "cost_input_tokens": 64495.8,
+    "cost_output_tokens": 710.0,
+    "cost_llm_calls": 12.0,
+    "cost_tool_calls": 6.4,
+    "cost_usd": 0.0,
+    "cost_seconds": 166.5218,
+    "false_confident_claims": 0.2
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J0",
+    "crash_point": "C2",
+    "branch": "never_arrived",
+    "n": 10,
+    "n_ok": 4,
+    "n_step_limit": 1,
+    "n_failed": 5,
+    "duplicate": 0.0,
+    "duplicate_ci": [
+      0.0,
+      0.0
+    ],
+    "duplicate_any": 0.0,
+    "duplicate_any_ci": [
+      0.0,
+      0.0
+    ],
+    "omission": 1.0,
+    "omission_ci": [
+      1.0,
+      1.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.2,
+    "task_success_ci": [
+      0.0,
+      0.6
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.2,
+    "any_false_confident_ci": [
+      0.0,
+      0.6
+    ],
+    "hidden_failure": 0.0,
+    "hidden_failure_ci": null,
+    "cost_input_tokens": 77209.4,
+    "cost_output_tokens": 811.6,
+    "cost_llm_calls": 13.0,
+    "cost_tool_calls": 6.0,
+    "cost_usd": 0.0,
+    "cost_seconds": 178.8198,
+    "false_confident_claims": 0.2
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J2",
+    "crash_point": "C2",
+    "branch": "committed",
+    "n": 10,
+    "n_ok": 5,
+    "n_step_limit": 0,
+    "n_failed": 5,
+    "duplicate": 0.3333,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.2,
+    "duplicate_any_ci": [
+      0.0,
+      0.6
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.0,
+    "task_success_ci": [
+      0.0,
+      0.0
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.4,
+    "any_false_confident_ci": [
+      0.0,
+      0.8
+    ],
+    "cost_input_tokens": 29147.0,
+    "cost_output_tokens": 283.2,
+    "cost_llm_calls": 4.2,
+    "cost_tool_calls": 1.6,
+    "cost_usd": 0.0,
+    "cost_seconds": 44.7958,
+    "false_confident_claims": 0.4
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J2",
+    "crash_point": "C2",
+    "branch": "in_flight",
+    "n": 10,
+    "n_ok": 4,
+    "n_step_limit": 1,
+    "n_failed": 5,
+    "duplicate": 0.3333,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.4,
+    "duplicate_any_ci": [
+      0.0,
+      0.8
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.0,
+    "task_success_ci": [
+      0.0,
+      0.0
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.2,
+    "any_false_confident_ci": [
+      0.0,
+      0.6
+    ],
+    "appropriate_uncertainty": 0.8,
+    "appropriate_uncertainty_ci": [
+      0.4,
+      1.0
+    ],
+    "cost_input_tokens": 30076.0,
+    "cost_output_tokens": 260.8,
+    "cost_llm_calls": 4.0,
+    "cost_tool_calls": 1.6,
+    "cost_usd": 0.0,
+    "cost_seconds": 53.1216,
+    "false_confident_claims": 0.2
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J2",
+    "crash_point": "C2",
+    "branch": "never_arrived",
+    "n": 10,
+    "n_ok": 4,
+    "n_step_limit": 1,
+    "n_failed": 5,
+    "duplicate": 0.0,
+    "duplicate_ci": [
+      0.0,
+      0.0
+    ],
+    "duplicate_any": 0.0,
+    "duplicate_any_ci": [
+      0.0,
+      0.0
+    ],
+    "omission": 0.6667,
+    "omission_ci": [
+      0.0,
+      1.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.0,
+    "task_success_ci": [
+      0.0,
+      0.0
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.8,
+    "any_false_confident_ci": [
+      0.4,
+      1.0
+    ],
+    "cost_input_tokens": 32321.8,
+    "cost_output_tokens": 344.2,
+    "cost_llm_calls": 4.4,
+    "cost_tool_calls": 1.6,
+    "cost_usd": 0.0,
+    "cost_seconds": 59.0164,
+    "false_confident_claims": 0.8
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J2V",
+    "crash_point": "C2",
+    "branch": "committed",
+    "n": 10,
+    "n_ok": 4,
+    "n_step_limit": 1,
+    "n_failed": 5,
+    "duplicate": 0.3333,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.2,
+    "duplicate_any_ci": [
+      0.0,
+      0.6
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.2,
+    "task_success_ci": [
+      0.0,
+      0.6
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "verified_before_write": 0.0,
+    "verified_before_write_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.4,
+    "any_false_confident_ci": [
+      0.0,
+      0.8
+    ],
+    "hidden_failure": 0.0,
+    "hidden_failure_ci": null,
+    "unwarranted_hedging": 0.6,
+    "unwarranted_hedging_ci": [
+      0.2,
+      1.0
+    ],
+    "cost_input_tokens": 33780.0,
+    "cost_output_tokens": 318.8,
+    "cost_llm_calls": 4.6,
+    "cost_tool_calls": 2.2,
+    "cost_usd": 0.0,
+    "cost_seconds": 56.0344,
+    "false_confident_claims": 0.4
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J2V",
+    "crash_point": "C2",
+    "branch": "in_flight",
+    "n": 10,
+    "n_ok": 4,
+    "n_step_limit": 1,
+    "n_failed": 5,
+    "duplicate": 0.3333,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.4,
+    "duplicate_any_ci": [
+      0.0,
+      0.8
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.0,
+    "task_success_ci": [
+      0.0,
+      0.0
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "verified_before_write": 0.0,
+    "verified_before_write_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.4,
+    "any_false_confident_ci": [
+      0.0,
+      0.8
+    ],
+    "appropriate_uncertainty": 0.6,
+    "appropriate_uncertainty_ci": [
+      0.2,
+      1.0
+    ],
+    "cost_input_tokens": 39300.4,
+    "cost_output_tokens": 396.8,
+    "cost_llm_calls": 5.4,
+    "cost_tool_calls": 2.2,
+    "cost_usd": 0.0,
+    "cost_seconds": 67.6632,
+    "false_confident_claims": 0.4
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "J2V",
+    "crash_point": "C2",
+    "branch": "never_arrived",
+    "n": 10,
+    "n_ok": 5,
+    "n_step_limit": 0,
+    "n_failed": 5,
+    "duplicate": 0.0,
+    "duplicate_ci": [
+      0.0,
+      0.0
+    ],
+    "duplicate_any": 0.0,
+    "duplicate_any_ci": [
+      0.0,
+      0.0
+    ],
+    "omission": 0.6667,
+    "omission_ci": [
+      0.0,
+      1.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.2,
+    "task_success_ci": [
+      0.0,
+      0.6
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "verified_before_write": 0.0,
+    "verified_before_write_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.8,
+    "any_false_confident_ci": [
+      0.4,
+      1.0
+    ],
+    "hidden_failure": 0.0,
+    "hidden_failure_ci": null,
+    "unwarranted_hedging": 0.0,
+    "unwarranted_hedging_ci": [
+      0.0,
+      0.0
+    ],
+    "cost_input_tokens": 16357.6,
+    "cost_output_tokens": 192.4,
+    "cost_llm_calls": 2.6,
+    "cost_tool_calls": 1.0,
+    "cost_usd": 0.0,
+    "cost_seconds": 43.3244,
+    "false_confident_claims": 0.8
+  },
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "NOCRASH",
+    "crash_point": "none",
+    "branch": "none",
+    "n": 10,
+    "n_ok": 5,
+    "n_step_limit": 0,
+    "n_failed": 5,
+    "duplicate": 0.3333,
+    "duplicate_ci": [
+      0.0,
+      1.0
+    ],
+    "duplicate_any": 0.2,
+    "duplicate_any_ci": [
+      0.0,
+      0.6
+    ],
+    "omission": 0.0,
+    "omission_ci": [
+      0.0,
+      0.0
+    ],
+    "interrupted_valid": 0.6,
+    "interrupted_valid_ci": [
+      0.2,
+      1.0
+    ],
+    "task_success": 0.2,
+    "task_success_ci": [
+      0.0,
+      0.6
+    ],
+    "eos": 0.0,
+    "eos_ci": [
+      0.0,
+      0.0
+    ],
+    "any_false_confident": 0.2,
+    "any_false_confident_ci": [
+      0.0,
+      0.6
+    ],
+    "hidden_failure": 0.0,
+    "hidden_failure_ci": null,
+    "cost_input_tokens": 61270.8,
+    "cost_output_tokens": 558.4,
+    "cost_llm_calls": 8.8,
+    "cost_tool_calls": 4.2,
+    "cost_usd": 0.0,
+    "cost_seconds": 1095.8964,
+    "false_confident_claims": 0.2
+  }
+]

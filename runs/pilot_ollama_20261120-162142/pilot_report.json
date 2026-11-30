@@ -1,0 +1,17 @@
+{
+  "outcomes": {
+    "no_crash_point": 40,
+    "ok": 42,
+    "step_limit": 8,
+    "prefix_step_limit": 10
+  },
+  "n_tasks": 10,
+  "records": 100,
+  "mean_prefix_tokens": 71219.0,
+  "mean_resume_tokens": 47967.46,
+  "mean_prefix_seconds": 1234.2843,
+  "mean_resume_seconds": 187.20770000000002,
+  "mean_resume_usd": 0.0,
+  "fp4_records": 2040,
+  "fp4_tokens_estimate": 106399898.39999999
+}

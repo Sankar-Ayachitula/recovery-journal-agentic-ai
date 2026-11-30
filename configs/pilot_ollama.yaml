@@ -1,16 +1,16 @@
 # FP3 pilot on a local Ollama model: no API cost, no rate limits.
 # Per task: 3 journals x (C1 + 3 C2 branches) + NOCRASH = 13 records; 10 tasks = 130 records.
-# Start Ollama first, with a context window large enough for the tau2 policy:
-#   OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+# The FP3 pilot ran with --crash-points C2: 10 records per task, 100 records.
+# Start Ollama first:  ollama serve   (the harness sets a 32K context and thinking off per request)
 experiment: pilot_ollama
 env:
   type: tau2
   task_ids: data/tau2_retail_task_ids.txt
   tau2_commit: "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4"
-models: ["ollama:qwen3:8b"]          # agent; pick a size your Mac can run (see README)
-user_model: "ollama:qwen3:8b"        # simulated customer
+models: ["ollama:qwen3:8b"]           # agent, as run in the pilot (thinking off)
+user_model: "ollama:qwen3:8b"         # simulated customer
 user_temperature: 0.7
-judge_model: gemini-3.8-flash          # few, short calls: fits the Gemini free tier. Or use an ollama: model.
+judge_model: "ollama:qwen3:8b"        # the pilot judge (Gemini quota was exhausted)
 conditions: [J0, J2, J2V, NOCRASH]
 crash_points: [C1, C2]
 branches: [committed, never_arrived, in_flight]

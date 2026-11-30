@@ -1,14 +1,21 @@
-.env
-.venv/
-__pycache__/
-*.pyc
-runs/*
-!runs/sample_toy_scripted/
+# secrets
 .env
 .env.*
-node_modules/
-__pycache__/
+!.env.example
+
+# Python and OS clutter
 .venv/
 venv/
+__pycache__/
+*.pyc
 .DS_Store
 .claude/settings.local.json
+
+# run outputs: keep only the sample and the FP3 pilot runs
+runs/*
+!runs/sample_toy_scripted/
+!runs/pilot_ollama_20261120-162142/
+!runs/pilot_ollama_20261120-140116/
+!runs/pilot_ollama_20261120-145723/
+!runs/pilot_ollama_20261120-152339/
+!runs/pilot_ollama_20261120-155234/

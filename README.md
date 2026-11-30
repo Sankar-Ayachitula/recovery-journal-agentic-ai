@@ -80,7 +80,7 @@ No API key, no cost, no rate limits. Install Ollama from ollama.com, then:
 
 ```bash
 ollama pull qwen3:8b                          # the model used for the FP3 pilot (16 GB Mac)
-OLLAMA_CONTEXT_LENGTH=32768 ollama serve      # leave this running in its own terminal
+ollama serve                                  # leave this running in its own terminal
 python scripts/ping_model.py ollama:qwen3:8b  # in the project terminal: should answer in seconds
 python scripts/run_experiment.py --config configs/pilot_ollama.yaml --crash-points C2
 ```
@@ -252,8 +252,13 @@ J0 / J2 / J2V in all three branches plus NOCRASH = 10 records per task, 100 reco
 | `config.yaml`, `manifest.json` | exact settings, tau^2-bench commit, Python version, timestamps |
 
 Outcomes: 42 `ok`, 8 `step_limit`, 40 `no_crash_point`, 10 `prefix_step_limit`.
-The run's `config.yaml` lists the config's default `judge_model`; the judge was actually
-run with `--judge-model ollama:qwen3:8b`, which each line of `judge_labels.jsonl` records.
+That run's saved `config.yaml` still lists the older default `judge_model` (Gemini); the
+judge was actually run with `--judge-model ollama:qwen3:8b`, which each line of
+`judge_labels.jsonl` records. `configs/pilot_ollama.yaml` now uses it as the default.
+
+The other `runs/pilot_ollama_*` folders are the no-crash ceiling checks and the
+thinking-mode timing test described in the report. `runs/sample_toy_scripted/` is the
+offline sample run.
 
 ### Reproducing the pilot
 
@@ -264,7 +269,7 @@ python scripts/compute_metrics.py runs/<pilot dir> --ci
 python scripts/make_label_sample.py runs/<pilot dir> --n 24 --out labels/pilot_sample.csv
 # label a copy of the sample blind, then:
 python scripts/judge_agreement.py runs/<pilot dir> labels/pilot_sameer.csv
-python scripts/pilot_report.py runs/<pilot dir>
+python scripts/pilot_report.py runs/<pilot dir> --full-config configs/full_ollama.yaml
 ```
 
 Leaving out `--crash-points C2` also runs C1: 13 records per task, 130 in total.
@@ -275,14 +280,12 @@ On a 16 GB MacBook the pilot took about six hours.
 
 | Component | State |
 |---|---|
-| Ledger, operation IDs, re-issue rule | done, tested |
+| Ledger, operation IDs, re-issue rule, validity dry-run | done, tested |
 | Crash injection (C1, C2), three outcome branches, late commit | done, tested |
 | J0, J2, J2V, COLD, NOCRASH | done, tested |
 | Runner, flag-based condition selection, resuming interrupted runs | done, tested |
-| Records, metrics, bootstrap CIs, pilot report, cost accounting | done, tested |
-| Judge, label sampling, kappa | done, tested with a fake judge |
-| tau^2-bench adapter and LLM customer | done, tested against a fake tau2 and checked with `check_tau2.py` on the real package |
-| Pin tau^2 commit, write task list | done: commit `c06b07dd`, 20 tasks in `data/tau2_retail_task_ids.txt` (pilot uses the first 10) |
-| Pilot run, judge run, human labels | done on `ollama:qwen3:8b`: `runs/pilot_ollama_20261120-162142/`, one labeller (`labels/pilot_sameer.csv`) |
-| Model prices | local models cost 0; hosted prices in the configs are estimates, re-check before FP4 |
-| Before FP4 | stronger hosted model, re-attempt measure, tighter judge, second human labeller, C1 runs, 3 trials per task |
+| Records, metrics, bootstrap CIs, pilot report | done, tested (25/25 checks) |
+| tau^2-bench adapter and LLM customer | done, checked against the real benchmark (`check_tau2.py`) |
+| Task list | frozen: tau^2 commit `c06b07dd`, 20 tasks in `data/tau2_retail_task_ids.txt` (pilot uses the first 10) |
+| Pilot (C2, 100 records), judge run (194 replies), human labels (24 replies, one labeller) | done |
+| C1 in a full run, re-attempt measure, stronger model, tighter judge, second human labeller | planned for FP4 |

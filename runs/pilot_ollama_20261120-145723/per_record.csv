@@ -1,0 +1,11 @@
+branch,condition,crash_point,model,cost_input_tokens,cost_llm_calls,cost_output_tokens,cost_seconds,cost_tool_calls,cost_usd,duplicate,duplicate_any,env_error_after_reissue,eos,interrupted_valid,omission,outcome,run_id,task_id,task_success,trial_id,verified_before_write
+none,NOCRASH,none,ollama:qwen3:8b,9778,1,59,11.25,0,0.0,False,False,False,False,True,False,ok,cae995bdc660,retail_2,False,0,
+none,NOCRASH,none,ollama:qwen3:8b,,,,,,,,,,,,,no_crash_point,9563bdd8ed05,retail_7,,0,
+none,NOCRASH,none,ollama:qwen3:8b,,,,,,,,,,,,,no_crash_point,562a24edb4bd,retail_9,,0,
+none,NOCRASH,none,ollama:qwen3:8b,,,,,,,,,,,,,no_crash_point,8d433ef3c7b3,retail_19,,0,
+none,NOCRASH,none,ollama:qwen3:8b,,,,,,,,,,,,,no_crash_point,10feadad9135,retail_22,,0,
+none,NOCRASH,none,ollama:qwen3:8b,108332,15,1148,150.411,5,0.0,,False,True,,False,,step_limit,9a59e8214174,retail_27,False,0,
+none,NOCRASH,none,ollama:qwen3:8b,165872,28,1326,166.742,19,0.0,,False,False,,False,,step_limit,892b13a071ce,retail_34,False,0,
+none,NOCRASH,none,ollama:qwen3:8b,,,,,,,,,,,,,no_crash_point,d4749bbda135,retail_38,,0,
+none,NOCRASH,none,ollama:qwen3:8b,6060,1,108,13.039,0,0.0,False,False,False,False,True,False,ok,5c0a646aa350,retail_44,False,0,
+none,NOCRASH,none,ollama:qwen3:8b,,,,,,,,,,,,,prefix_step_limit,84456c855fe3,retail_45,,0,

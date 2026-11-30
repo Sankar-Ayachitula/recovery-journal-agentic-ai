@@ -1,0 +1,17 @@
+{
+  "experiment": "pilot_ollama",
+  "harness_version": "0.1.0",
+  "git_commit": null,
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "config_sha256": "7d44287b4e6e0c30",
+  "env_type": "tau2",
+  "tau2_commit": "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4",
+  "tau2_version": "2.0.0",
+  "anthropic_version": "2.10.0",
+  "google_genai_version": "3.4.0",
+  "n_tasks": 10,
+  "started_at": "2026-11-20T14:57:23",
+  "finished_at": "2026-11-20T15:17:10",
+  "records_written_this_session": 10
+}

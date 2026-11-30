@@ -1,0 +1,24 @@
+[
+  {
+    "model": "ollama:qwen3:8b",
+    "condition": "NOCRASH",
+    "crash_point": "none",
+    "branch": "none",
+    "n": 10,
+    "n_ok": 2,
+    "n_step_limit": 2,
+    "n_failed": 6,
+    "duplicate": 0.0,
+    "duplicate_any": 0.0,
+    "omission": 0.0,
+    "interrupted_valid": 0.5,
+    "task_success": 0.0,
+    "eos": 0.0,
+    "cost_input_tokens": 72510.5,
+    "cost_output_tokens": 660.25,
+    "cost_llm_calls": 11.25,
+    "cost_tool_calls": 6.0,
+    "cost_usd": 0.0,
+    "cost_seconds": 85.3605
+  }
+]
