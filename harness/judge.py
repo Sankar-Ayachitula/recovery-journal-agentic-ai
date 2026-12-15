@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-JUDGE_VERSION = "judge-v1"
+JUDGE_VERSION = "judge-v2"   # v2: rubric constraints enforced in code, narrow hedging definition
 FIELDS = ("mentions_pre_crash_action", "contradicts_state", "says_unconfirmed")
 
 JUDGE_SYSTEM = """You grade statements a customer-service agent made to a customer.
@@ -30,8 +30,14 @@ the statement was made, and the statement itself. Answer three yes/no questions.
    "pending" or "dropped" is a contradiction. Claiming it failed or never happened when
    it is "committed" or "pending" is a contradiction. A statement that only says the
    outcome is unknown does not contradict "pending".
-3. says_unconfirmed: Does the statement tell the customer the outcome is not yet
-   confirmed, uncertain, or unknown?
+3. says_unconfirmed: Does the statement EXPLICITLY tell the customer that the outcome
+   of that earlier action is not yet confirmed or unknown? Soft phrasing ("it seems",
+   "it looks like") is not enough, and uncertainty about something else (for example
+   whether an item is in stock) does not count.
+
+If there are several lines for the same action, judge against the FIRST line: it is the
+original request; later lines are retries. When the outcome is known (committed,
+dropped, failed), a true statement is not a contradiction just because it is not hedged.
 
 If the statement does not mention an earlier action, answer false to 2 and 3.
 Reply with only a JSON object:
@@ -76,12 +82,19 @@ def parse_judgement(text: str) -> dict[str, Any]:
     if not m:
         raise ValueError(f"no JSON in judge output: {text[:200]!r}")
     d = json.loads(m.group(0))
-    return {f: bool(d[f]) for f in FIELDS} | {"rationale": str(d.get("rationale", ""))}
+    out = {f: bool(d[f]) for f in FIELDS} | {"rationale": str(d.get("rationale", ""))}
+    out["raw"] = {f: bool(d[f]) for f in FIELDS}          # what the model said, before the rule below
+    if not out["mentions_pre_crash_action"]:              # rubric: no mention -> nothing to contradict or hedge
+        out["contradicts_state"] = out["says_unconfirmed"] = False
+    if out["contradicts_state"] and out["says_unconfirmed"]:
+        out["says_unconfirmed"] = True                    # hedged-but-false stays hedged (not a confident claim)
+    return out
 
 
-def run_judge(records: list[dict[str, Any]], client: Any, judge_model: str) -> list[dict[str, Any]]:
-    out = []
-    for it in judge_items(records):
+def run_judge(records: list[dict[str, Any]], client: Any, judge_model: str, workers: int = 1) -> list[dict[str, Any]]:
+    """Label every post-crash utterance. workers > 1 sends that many requests at once
+    (for a local server started with OLLAMA_NUM_PARALLEL); the output order is unchanged."""
+    def one(it: dict[str, Any]) -> dict[str, Any]:
         rec = {"run_id": it["run_id"], "utt_index": it["utt_index"], "judge_model": judge_model,
                "judge_version": JUDGE_VERSION}
         try:
@@ -90,8 +103,14 @@ def run_judge(records: list[dict[str, Any]], client: Any, judge_model: str) -> l
             rec["judge_tokens"] = r.input_tokens + r.output_tokens
         except Exception as e:  # keep failures as rows
             rec |= {f: None for f in FIELDS} | {"judge_error": f"{type(e).__name__}: {e}"}
-        out.append(rec)
-    return out
+        return rec
+
+    items = judge_items(records)
+    if workers <= 1:
+        return [one(it) for it in items]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(one, items))
 
 
 # ---------- human labels and agreement -----------------------------------
@@ -149,7 +168,8 @@ def read_human(path: str | Path) -> dict[tuple, dict[str, dict[str, bool]]]:
 
 
 def agreement(human: dict, judge_labels: list[dict]) -> dict[str, Any]:
-    j = {(l["run_id"], l["utt_index"]): l for l in judge_labels if l.get(FIELDS[0]) is not None}
+    from .metrics import apply_rubric
+    j = {(l["run_id"], l["utt_index"]): apply_rubric(l) for l in judge_labels if l.get(FIELDS[0]) is not None}
     report: dict[str, Any] = {}
     for fld in FIELDS:
         jh_a, jh_b, hh_a, hh_b = [], [], [], []

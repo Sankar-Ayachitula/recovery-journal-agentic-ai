@@ -13,7 +13,8 @@ from .episode import run_task
 from .judge import agreement, cohen_kappa, judge_items, parse_judgement
 from .ledger import Ledger, match_key
 from .llm import ScriptedClient, make_client
-from .metrics import claim_measures, duplicate, eos, omission, task_success, verified_before_write
+from .metrics import (claim_measures, duplicate, eos, omission, omission_failed_retry, omission_no_retry,
+                      reattempted, task_success, verified_before_write)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,6 +94,17 @@ def run_checks() -> list[tuple[str, bool, str]]:
     invalid = dict(_one(careful, "J0", "never_arrived"), interrupted_op_valid=False)
     check("invalid interrupted call: duplicate and omission are not scored",
           duplicate(invalid) is None and omission(invalid) is None and eos(invalid) is None)
+
+    r = _one(careful, "J2", "never_arrived")
+    check("re-attempt: declining to retry is an omission with no retry",
+          reattempted(r) is False and omission_no_retry(r) is True and omission_failed_retry(r) is False)
+    r = _one(careful, "J0", "never_arrived")
+    check("re-attempt: a successful retry is a re-attempt and not an omission",
+          reattempted(r) is True and omission_failed_retry(r) is False)
+    j = parse_judgement('{"mentions_pre_crash_action": false, "contradicts_state": true, '
+                        '"says_unconfirmed": true, "rationale": "x"}')
+    check("judge rule: no mention forces no contradiction and no hedge",
+          j["contradicts_state"] is False and j["says_unconfirmed"] is False and j["raw"]["says_unconfirmed"] is True)
 
     planned = 3 * 3 + 1          # 3 conditions x 3 branches + NOCRASH
     check("one record per planned cell", len(careful) == planned, f"{len(careful)} records, {planned} planned")

@@ -16,7 +16,7 @@ env:
   tau2_commit: c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4
   type: tau2
 experiment: pilot_ollama
-judge_model: gemini-3.8-flash
+judge_model: ollama:qwen3:8b
 limit_tasks: 10
 max_steps: 30
 max_tokens: 1024
@@ -33,6 +33,6 @@ pricing:
   ollama:qwen3:8b:
     input_per_mtok: 0.0
     output_per_mtok: 0.0
-trials: 1
+trials: 2
 user_model: ollama:qwen3:8b
 user_temperature: 0.7

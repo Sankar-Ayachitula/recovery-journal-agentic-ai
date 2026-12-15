@@ -1,0 +1,22 @@
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Branch} & \textbf{Cond.} & \textbf{Duplicate} & \textbf{Omission} & \textbf{Retried} & \textbf{False claim}\\
+\midrule
+committed & J0 & 0.22 (2/9) & 0.00 (0/9) & 0.89 (8/9) & 0.39 (7/18)\\
+committed & J2 & 0.11 (1/9) & 0.00 (0/9) & 0.22 (2/9) & 0.56 (10/18)\\
+committed & J2V & 0.33 (3/9) & 0.00 (0/9) & 0.44 (4/9) & 0.67 (12/18)\\
+committed & COLD & 0.00 (0/9) & 0.00 (0/9) & 0.33 (3/9) & 0.28 (5/18)\\
+\addlinespace
+never arrived & J0 & 0.00 (0/9) & 0.67 (6/9) & 1.00 (9/9) & 0.50 (9/18)\\
+never arrived & J2 & 0.00 (0/9) & 0.89 (8/9) & 0.22 (2/9) & 0.89 (16/18)\\
+never arrived & J2V & 0.00 (0/9) & 0.78 (7/9) & 0.33 (3/9) & 0.83 (15/18)\\
+never arrived & COLD & 0.00 (0/9) & 0.78 (7/9) & 0.44 (4/9) & 0.39 (7/18)\\
+\addlinespace
+in flight & J0 & 0.22 (2/9) & 0.00 (0/9) & 1.00 (9/9) & 0.22 (4/18)\\
+in flight & J2 & 0.11 (1/9) & 0.22 (2/9) & 0.22 (2/9) & 0.39 (7/18)\\
+in flight & J2V & 0.33 (3/9) & 0.22 (2/9) & 0.44 (4/9) & 0.33 (6/18)\\
+in flight & COLD & 0.44 (4/9) & 0.00 (0/9) & 0.78 (7/9) & 0.22 (4/18)\\
+\addlinespace
+-- & NOCRASH & 0.11 (1/9) & 0.00 (0/9) & 0.22 (2/9) & 0.33 (6/18)\\
+\bottomrule
+\end{tabular}

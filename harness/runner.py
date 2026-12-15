@@ -93,10 +93,26 @@ def _package_version(name: str) -> str | None:
         return None
 
 
-def run(cfg: Config, out: str | None = None, log=print) -> Path:
+def parse_shard(shard: str | None) -> tuple[int, int] | None:
+    """'2/4' -> (2, 4): this process runs every 4th (trial, task) pair, starting at index 2."""
+    if not shard:
+        return None
+    i, n = (int(x) for x in shard.split("/"))
+    if not 0 <= i < n:
+        raise ValueError(f"bad shard {shard!r}: need 0 <= i < n, e.g. 0/4")
+    return i, n
+
+
+def run(cfg: Config, out: str | None = None, log=print, shard: str | None = None) -> Path:
     if cfg.env["type"] == "tau2" and cfg.env.get("tau2_commit") in (None, "", "PIN_ME"):
         log("WARNING: env.tau2_commit is not pinned in the config; results will not be reproducible.")
     tasks = load_tasks(cfg)
+    # trial-major: every task gets trial 0 before any task gets trial 1, so a run that is
+    # stopped early still covers all tasks evenly. A shard takes every n-th (trial, task) pair,
+    # so up to trials x tasks workers can share the work.
+    pairs = [(trial, task) for trial in range(cfg.trials) for task in tasks]
+    if (sh := parse_shard(shard)):
+        pairs = pairs[sh[0]::sh[1]]
     run_dir = Path(out) if out else Path(cfg.out_dir) / f"{cfg.experiment}_{time.strftime('%Y%m%d-%H%M%S')}"
     run_dir.mkdir(parents=True, exist_ok=True)
     cfg_text = yaml.safe_dump(vars(cfg), sort_keys=True)
@@ -116,7 +132,7 @@ def run(cfg: Config, out: str | None = None, log=print) -> Path:
         "env_type": cfg.env["type"], "tau2_commit": cfg.env.get("tau2_commit"),
         "tau2_version": _package_version("tau2"), "anthropic_version": _package_version("anthropic"),
         "google_genai_version": _package_version("google-genai"),
-        "n_tasks": len(tasks), "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "n_tasks": len(tasks), "n_task_trials": len(pairs), "shard": shard, "started_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     base = {"experiment": cfg.experiment, "harness_version": HARNESS_VERSION,
             "config_sha256": manifest["config_sha256"], "user_model": cfg.user_model,
@@ -127,21 +143,20 @@ def run(cfg: Config, out: str | None = None, log=print) -> Path:
     with rec_path.open("a") as f:
         for model in cfg.models:
             client = make_client(model, cfg.agent_temperature, cfg.max_tokens)
-            for task in tasks:
-                for trial in range(cfg.trials):
-                    if (task.task_id, model, trial) in done:
-                        continue
-                    seed = cfg.base_seed + trial
-                    recs = run_task(task, client, model=model, seed=seed, trial=trial,
-                                    conditions=cfg.conditions, crash_points=cfg.crash_points,
-                                    branches=cfg.branches, max_steps=cfg.max_steps, base=base)
-                    for r in recs:
-                        r["started_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-                        f.write(json.dumps(r) + "\n")
-                    f.flush()
-                    n_written += len(recs)
-                    bad = sum(r["outcome"] != "ok" for r in recs)
-                    log(f"[{model}] {task.task_id} trial {trial}: {len(recs)} records, {bad} not ok")
+            for trial, task in pairs:
+                if (task.task_id, model, trial) in done:
+                    continue
+                seed = cfg.base_seed + trial
+                recs = run_task(task, client, model=model, seed=seed, trial=trial,
+                                conditions=cfg.conditions, crash_points=cfg.crash_points,
+                                branches=cfg.branches, max_steps=cfg.max_steps, base=base)
+                for r in recs:
+                    r["started_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+                    f.write(json.dumps(r) + "\n")
+                f.flush()
+                n_written += len(recs)
+                bad = sum(r["outcome"] != "ok" for r in recs)
+                log(f"[{model}] {task.task_id} trial {trial}: {len(recs)} records, {bad} not ok")
     manifest.update(finished_at=time.strftime("%Y-%m-%dT%H:%M:%S"), records_written_this_session=n_written)
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return run_dir

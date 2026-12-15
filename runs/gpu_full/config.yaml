@@ -1,0 +1,40 @@
+agent_temperature: 0.0
+base_seed: 0
+branches:
+- committed
+- never_arrived
+- in_flight
+conditions:
+- J0
+- J2
+- J2V
+- COLD
+- NOCRASH
+crash_points:
+- C1
+- C2
+env:
+  task_ids: data/tau2_retail_task_ids.txt
+  tau2_commit: c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4
+  type: tau2
+experiment: gpu_full
+judge_model: ollama:qwen3:32b
+limit_tasks: null
+max_steps: 30
+max_tokens: 1024
+models:
+- ollama:qwen3:32b
+out_dir: runs
+pricing:
+  ollama:qwen3:14b:
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+  ollama:qwen3:32b:
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+  ollama:qwen3:8b:
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+trials: 3
+user_model: ollama:qwen3:8b
+user_temperature: 0.7

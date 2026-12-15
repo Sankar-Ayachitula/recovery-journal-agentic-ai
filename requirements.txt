@@ -2,5 +2,6 @@ google-genai>=1.30      # Gemini models (default)
 anthropic>=0.40         # only needed for claude-* models
 openai>=1.40            # Ollama and other OpenAI-compatible servers
 pyyaml>=6.0
+matplotlib>=3.8      # paper figures
 python-dotenv>=1.0
 # tau2-bench: install from source, see README "tau^2-bench setup"

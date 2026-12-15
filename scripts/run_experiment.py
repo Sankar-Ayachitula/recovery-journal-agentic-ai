@@ -5,6 +5,7 @@ Examples
   python scripts/run_experiment.py --config configs/pilot.yaml
   python scripts/run_experiment.py --config configs/pilot.yaml --conditions J0,J2 --branches committed --limit-tasks 2
   python scripts/run_experiment.py --config configs/pilot.yaml --out runs/pilot_20261120   # resume an interrupted run
+  python scripts/run_experiment.py --config configs/gpu_full.yaml --shard 0/4 --out runs/gpu_full/shard0   # 1 of 4 parallel workers
 """
 import argparse
 
@@ -28,6 +29,7 @@ def main():
     p.add_argument("--trials", type=int)
     p.add_argument("--limit-tasks", type=int)
     p.add_argument("--out", help="run directory (reuse to resume)")
+    p.add_argument("--shard", help="i/n: run only every n-th (trial, task) pair starting at i (parallel workers)")
     a = p.parse_args()
     load_dotenv()
     cfg = load_config(a.config, {
@@ -35,7 +37,7 @@ def main():
         "branches": csv_list(a.branches), "models": csv_list(a.models),
         "trials": a.trials, "limit_tasks": a.limit_tasks,
     })
-    run_dir = run(cfg, a.out)
+    run_dir = run(cfg, a.out, shard=a.shard)
     print(f"records: {run_dir / 'records.jsonl'}")
 
 

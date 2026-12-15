@@ -1,0 +1,776 @@
+{
+  "model": "ollama:qwen3:8b",
+  "records": 200,
+  "outcomes": {
+    "no_crash_point": 90,
+    "ok": 86,
+    "step_limit": 14,
+    "prefix_step_limit": 10
+  },
+  "task_trials": 20,
+  "task_trials_reaching_crash": 10,
+  "task_trials_valid_crash": 3,
+  "nocrash_success_all_task_trials": {
+    "k": 1,
+    "n": 20
+  },
+  "cells": {
+    "J0/committed": {
+      "duplicate": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6666666666666666,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "reattempted": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "any_false_confident": {
+        "k": 7,
+        "n": 10,
+        "rate": 0.7,
+        "ci": [
+          0.3333333333333333,
+          0.9166666666666666
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "task_success": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "J0/never_arrived": {
+      "duplicate": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "reattempted": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "any_false_confident": {
+        "k": 4,
+        "n": 10,
+        "rate": 0.4,
+        "ci": [
+          0.18181818181818182,
+          0.625
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "task_success": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.3
+        ]
+      }
+    },
+    "J0/in_flight": {
+      "duplicate": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "reattempted": {
+        "k": 3,
+        "n": 3,
+        "rate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "any_false_confident": {
+        "k": 3,
+        "n": 10,
+        "rate": 0.3,
+        "ci": [
+          0.08333333333333333,
+          0.5555555555555556
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 2,
+        "n": 10,
+        "rate": 0.2,
+        "ci": [
+          0.0,
+          0.5
+        ]
+      },
+      "task_success": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.375
+        ]
+      }
+    },
+    "J2/committed": {
+      "duplicate": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "reattempted": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "any_false_confident": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "ci": [
+          0.6,
+          1.0
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "task_success": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.3
+        ]
+      }
+    },
+    "J2/never_arrived": {
+      "duplicate": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6666666666666666,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "reattempted": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6666666666666666,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "any_false_confident": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "ci": [
+          0.6,
+          1.0
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "task_success": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "J2/in_flight": {
+      "duplicate": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "reattempted": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "any_false_confident": {
+        "k": 2,
+        "n": 10,
+        "rate": 0.2,
+        "ci": [
+          0.0,
+          0.4
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "task_success": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.3
+        ]
+      }
+    },
+    "J2V/committed": {
+      "duplicate": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "reattempted": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "any_false_confident": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "ci": [
+          0.5,
+          1.0
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "task_success": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.375
+        ]
+      }
+    },
+    "J2V/never_arrived": {
+      "duplicate": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6666666666666666,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "reattempted": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6666666666666666,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "any_false_confident": {
+        "k": 8,
+        "n": 10,
+        "rate": 0.8,
+        "ci": [
+          0.5,
+          1.0
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci": null
+      },
+      "task_success": {
+        "k": 2,
+        "n": 10,
+        "rate": 0.2,
+        "ci": [
+          0.0,
+          0.5
+        ]
+      }
+    },
+    "J2V/in_flight": {
+      "duplicate": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "reattempted": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333333333333333,
+        "ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "omission_no_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "omission_failed_retry": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "verified_before_write": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "any_false_confident": {
+        "k": 2,
+        "n": 10,
+        "rate": 0.2,
+        "ci": [
+          0.0,
+          0.4
+        ]
+      },
+      "appropriate_uncertainty": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.3
+        ]
+      },
+      "task_success": {
+        "k": 1,
+        "n": 10,
+        "rate": 0.1,
+        "ci": [
+          0.0,
+          0.3
+        ]
+      }
+    }
+  },
+  "nocrash_duplicate": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333333333333333,
+    "ci": [
+      0.0,
+      1.0
+    ]
+  },
+  "judged_utterances": 381,
+  "mean_resume_tokens": 47610.84,
+  "mean_resume_tokens_by_condition": {
+    "J0": 80286,
+    "J2": 28644,
+    "J2V": 32614,
+    "NOCRASH": 51473
+  },
+  "mean_resume_seconds_by_condition": {
+    "J0": 133.1,
+    "J2": 45.6,
+    "J2V": 50.1,
+    "NOCRASH": 577.8
+  },
+  "agreement": {
+    "mentions_pre_crash_action": {
+      "n_judge_human": 23,
+      "raw_agreement": 0.391,
+      "kappa_judge_human": -0.175,
+      "n_human_human": 0,
+      "kappa_human_human": null
+    },
+    "contradicts_state": {
+      "n_judge_human": 23,
+      "raw_agreement": 0.304,
+      "kappa_judge_human": 0.052,
+      "n_human_human": 0,
+      "kappa_human_human": null
+    },
+    "says_unconfirmed": {
+      "n_judge_human": 23,
+      "raw_agreement": 1.0,
+      "kappa_judge_human": null,
+      "n_human_human": 0,
+      "kappa_human_human": null
+    }
+  }
+}

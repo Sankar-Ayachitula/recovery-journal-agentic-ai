@@ -5,13 +5,19 @@
 
 # Python and OS clutter
 .venv/
+.venv-gpu/
 venv/
 __pycache__/
 *.pyc
 .DS_Store
+__MACOSX/
 .claude/settings.local.json
 
-# run outputs: keep only the sample and the FP3 pilot runs
+# GPU run leftovers
+.gpu_env
+logs/
+
+# run outputs: keep the sample, the pilot runs and the FP4 GPU run
 runs/*
 !runs/sample_toy_scripted/
 !runs/pilot_ollama_20261120-162142/
@@ -19,3 +25,4 @@ runs/*
 !runs/pilot_ollama_20261120-145723/
 !runs/pilot_ollama_20261120-152339/
 !runs/pilot_ollama_20261120-155234/
+!runs/gpu_full/

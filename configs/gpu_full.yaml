@@ -1,0 +1,26 @@
+# FP4 full grid on one GPU machine (see README "Running the full grid on a GPU").
+# 20 tasks x 3 trials x 17 cells = 1,020 records per agent model.
+# Cells per task-trial: (J0, J2, J2V, COLD) x (C1 + 3 C2 branches) + NOCRASH = 17.
+# Run with scripts/gpu_run.sh, which starts several workers (--shard i/n) against one Ollama server.
+experiment: gpu_full
+env:
+  type: tau2
+  task_ids: data/tau2_retail_task_ids.txt
+  tau2_commit: "c06b07dd7c4d4ec61ba6ff9bcdf0b15dd7ef36d4"
+models: ["ollama:qwen3:32b", "ollama:qwen3:8b"]   # stronger agent first; gpu_run.sh runs one model per worker group
+user_model: "ollama:qwen3:8b"         # simulated customer: same as the pilot, held fixed across agent models
+user_temperature: 0.7
+judge_model: "ollama:qwen3:32b"       # a stronger judge than the pilot's 8B (whose kappa was at chance)
+conditions: [J0, J2, J2V, COLD, NOCRASH]
+crash_points: [C1, C2]
+branches: [committed, never_arrived, in_flight]
+trials: 3
+base_seed: 0
+max_steps: 30
+agent_temperature: 0.0
+max_tokens: 1024
+out_dir: runs
+pricing:   # all local: no monetary cost
+  "ollama:qwen3:32b": {input_per_mtok: 0.0, output_per_mtok: 0.0}
+  "ollama:qwen3:14b": {input_per_mtok: 0.0, output_per_mtok: 0.0}
+  "ollama:qwen3:8b": {input_per_mtok: 0.0, output_per_mtok: 0.0}
